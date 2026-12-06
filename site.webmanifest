@@ -1,0 +1,14 @@
+{
+  "name": "Codesaur Games",
+  "short_name": "Codesaur",
+  "description": "Small, free browser games by one maker.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#231912",
+  "theme_color": "#1a120e",
+  "icons": [
+    { "src": "/shared/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/shared/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/shared/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

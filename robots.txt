@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /c1-studio/
+
+Sitemap: https://games.chanbin.dev/sitemap.xml

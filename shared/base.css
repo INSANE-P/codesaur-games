@@ -1,0 +1,89 @@
+/* Codesaur 공통 바탕: 재색 종이, 리소 인쇄 잉크, 못과 번호표 */
+:root {
+  --ash: #6e6862;
+  --ash-deep: #5d5852;
+  --charcoal: #25262a;
+  --cream: #f3ebdd;
+  --cream-dim: rgba(243, 235, 221, 0.62);
+  --steel: #9aa3a6;
+  --woodcurl: #e08a4b;
+  --serif: "Instrument Serif", "Gowun Batang", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ash);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+/* 종이 결: 인쇄물처럼 아주 옅은 입자를 화면 전체에 */
+.grain { position: relative; }
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* 못: 카드를 벽에 박는 작은 쇠못 */
+.nail {
+  position: absolute;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #e7ecec 0 18%, transparent 24%),
+    radial-gradient(circle at 50% 50%, #a9b1b3 0 40%, #646b6e 70%, #3b3f42 100%);
+  box-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.35), 0 4px 5px -2px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+/* 번호표: 고정폭 글씨, 검은 띠 */
+.ticket {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.38em 0.75em 0.34em;
+  background: var(--charcoal);
+  color: var(--cream);
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticket i { font-style: normal; color: var(--steel); }
+
+/* 두 판 어긋난 제목(리소 판 어긋남) */
+.plates {
+  position: relative;
+  color: var(--cream);
+  text-shadow: 0.045em 0.04em 0 var(--charcoal);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

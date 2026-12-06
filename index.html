@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Codesaur Games | Small Browser Games</title>
+<meta name="description" content="Codesaur Games is a shelf of small, free browser games by one maker. Play on your phone or computer without installing anything. More games will be added.">
+<link rel="canonical" href="https://games.chanbin.dev/">
+<meta name="theme-color" content="#1a120e">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="shared/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="shared/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Codesaur Games">
+<meta property="og:url" content="https://games.chanbin.dev/">
+<meta property="og:title" content="Codesaur Games">
+<meta property="og:description" content="Small games by one maker, free to play in your browser. Start with Woodcurl.">
+<meta property="og:image" content="https://games.chanbin.dev/shared/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A charcoal-gray red panda presses its cheeks against the window glass beside a wooden workbench in warm amber light.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codesaur Games">
+<meta name="twitter:description" content="Small games by one maker, free to play in your browser. Start with Woodcurl.">
+<meta name="twitter:image" content="https://games.chanbin.dev/shared/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://games.chanbin.dev/#site","name":"Codesaur Games","url":"https://games.chanbin.dev/","inLanguage":"en",
+  "publisher":{"@id":"https://games.chanbin.dev/#maker"}},
+ {"@type":"Organization","@id":"https://games.chanbin.dev/#maker","name":"Codesaur Games","url":"https://games.chanbin.dev/","logo":"https://games.chanbin.dev/shared/icons/icon-512.png","sameAs":["https://www.instagram.com/codesaurgames/","https://chanbin.dev"]},
+ {"@type":"ItemList","name":"Codesaur Games","itemListElement":[
+  {"@type":"ListItem","position":1,"item":{"@type":"VideoGame","name":"Woodcurl","url":"https://insane-p.github.io/woodcurl-play/",
+   "description":"In Woodcurl, hold to push a wood plane and try to make one long, unbroken shaving as you unlock four types of wood.",
+   "image":"https://games.chanbin.dev/shared/media/woodcurl.jpg","gamePlatform":["Web browser","Mobile","Desktop"],"applicationCategory":"Game","operatingSystem":"Any",
+   "isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://games.chanbin.dev/#maker"}}}]}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1a120e; --night-2:#231912; --cream:#FBF4E8; --cream-dim:rgba(251,244,232,.62); --cream-faint:rgba(251,244,232,.36);
+  --amber:#F2C27E; --amber-deep:#d9a35f; --ink:#2F2824; --soft:#8A7B6E; --note:#F4EAC4;
+  --serif:"Instrument Serif",Georgia,serif; --mono:"Geist Mono",ui-monospace,monospace; --hand:"Caveat",cursive;
+  --pad:clamp(20px,3.4vw,52px);
+  --ease:cubic-bezier(.22,.8,.24,1);        /* 천천히 멈추는 기본 움직임 */
+  --soft-spring:cubic-bezier(.34,1.28,.5,1);/* 살짝만 튀는 움직임 */
+  --shadow:0 2px 28px rgba(10,6,4,.6),0 1px 3px rgba(10,6,4,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night)}
+body{color:var(--cream);font:15px/1.5 var(--mono);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.label{font:500 12px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase}
+.noscript{position:fixed;left:24px;right:24px;bottom:24px;z-index:20;font:400 20px/1.4 var(--serif);color:var(--cream)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:1.5px solid var(--amber);outline-offset:4px;border-radius:6px}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity 1.8s ease}
+.ready #gl{opacity:1}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+.ui>*{pointer-events:auto}
+.ui::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;pointer-events:none;
+  background:linear-gradient(rgba(22,15,11,0),rgba(22,15,11,.5) 45%,rgba(22,15,11,.86))}
+
+/* 화면 위 단추는 목록 하나뿐 */
+.list-btn{position:absolute;right:var(--pad);top:var(--pad);z-index:3;display:inline-flex;align-items:center;gap:12px;
+  padding:10px 16px 10px 14px;border-radius:999px;color:var(--cream);
+  background:rgba(26,18,14,.38);box-shadow:inset 0 0 0 1px rgba(251,244,232,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:background .5s var(--ease),box-shadow .5s var(--ease),opacity .4s var(--ease)}
+.list-btn .stack{position:relative;width:16px;height:16px}
+.list-btn .stack i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .55s var(--ease),opacity .4s}
+.list-btn .stack i:nth-child(1){top:2px}.list-btn .stack i:nth-child(2){top:7px}.list-btn .stack i:nth-child(3){top:12px}
+.list-btn .n{color:var(--amber)}
+.list-btn:hover{background:rgba(26,18,14,.6);box-shadow:inset 0 0 0 1px rgba(251,244,232,.45)}
+.list-btn:hover .stack i:nth-child(1){transform:translateX(-2px)}
+.list-btn:hover .stack i:nth-child(3){transform:translateX(2px)}
+.list-open .list-btn{opacity:0;pointer-events:none}
+.list-open .list-btn .stack i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.list-open .list-btn .stack i:nth-child(2){opacity:0}
+.list-open .list-btn .stack i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* 지금 고른 게임: 카드 없이 피드 칸처럼 장면 위에 바로 */
+.now{position:absolute;left:var(--pad);bottom:calc(var(--pad) + env(safe-area-inset-bottom));z-index:2;max-width:min(560px,calc(100vw - var(--pad)*2))}
+.now .swap>*{transition:opacity .45s var(--ease),transform .7s var(--ease)}
+.now .swap>*:nth-child(2){transition-delay:.04s}.now .swap>*:nth-child(3){transition-delay:.08s}.now .swap>*:nth-child(5){transition-delay:.12s}
+.now.out .swap>*{opacity:0;transform:translateY(12px);transition-duration:.22s;transition-delay:0s}
+.now .no{color:var(--amber);text-shadow:var(--shadow)}
+.now h2{margin:10px 0 0;font:400 clamp(64px,7.4vw,118px)/.9 var(--serif);letter-spacing:-.035em;text-shadow:var(--shadow)}
+.now p{margin:12px 0 0;font:italic 400 clamp(22px,2vw,28px)/1.2 var(--serif);opacity:.88;max-width:24ch;text-shadow:var(--shadow)}
+.now .row{display:flex;align-items:center;gap:26px;margin-top:28px}
+.test{display:none;margin-left:12px;color:#e2a08a}
+.is-test .test{display:inline}
+.is-empty .now h2,.is-empty .now .row,.is-empty .now p{display:none}
+.now .hand{display:none;margin:12px 0 0;font:500 clamp(40px,4vw,58px)/1.05 var(--hand);transform:rotate(-2deg);transform-origin:left;text-shadow:var(--shadow)}
+.is-empty .now .hand{display:block}
+
+/* Play: 창으로 드는 햇빛 같은 호박색 원. 천천히 숨 쉬고, 손을 올리면 빛이 번진다 */
+.play{display:inline-flex;align-items:center;gap:16px;font:400 36px/1 var(--serif);letter-spacing:-.01em}
+.play .sun{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#3a2618;
+  background:radial-gradient(circle at 35% 30%,#fde3b4,var(--amber) 55%,var(--amber-deep));
+  box-shadow:0 0 0 0 rgba(242,194,126,.0),0 8px 22px -8px rgba(242,170,90,.7),inset 0 -2px 4px rgba(150,90,40,.25);
+  transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.play .sun::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(242,194,126,.38),rgba(242,194,126,0) 68%);
+  animation:breathe 3.6s ease-in-out infinite;pointer-events:none}
+.play .sun svg{width:20px;height:20px;transition:transform .8s var(--ease)}
+.play .word{position:relative;text-shadow:var(--shadow)}
+.play .word::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.play:hover .sun,.play:focus-visible .sun{transform:scale(1.07);box-shadow:0 0 0 10px rgba(242,194,126,.10),0 12px 30px -8px rgba(242,170,90,.85),inset 0 -2px 4px rgba(150,90,40,.25)}
+.play:hover .sun svg,.play:focus-visible .sun svg{transform:translateX(3px)}
+.play:hover .word::after,.play:focus-visible .word::after{transform:scaleX(1)}
+.play:active .sun{transform:scale(.97);transition-duration:.15s}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.plat{color:var(--cream-faint)}
+
+/* 몇 번째인지: 얇은 줄과 숫자만(넘기기는 휠·끌기·화살표 키) */
+.progress{position:absolute;right:var(--pad);bottom:calc(var(--pad) + env(safe-area-inset-bottom) + 10px);z-index:2;display:flex;align-items:center;gap:14px;color:var(--cream-dim)}
+.progress .rail{position:relative;width:120px;height:1.5px;background:rgba(251,244,232,.18);border-radius:2px;overflow:hidden}
+.progress .rail::after{content:"";position:absolute;inset:0;background:var(--amber);transform:scaleX(var(--prog,.5));transform-origin:left;transition:transform .9s var(--ease)}
+.progress .note{color:var(--cream-faint)}
+
+/* 목록 */
+#list-scrim{position:fixed;inset:0;z-index:7;background:rgba(14,9,6,.45);opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.list-open #list-scrim{opacity:1;pointer-events:auto}
+#list{position:fixed;top:0;right:0;bottom:0;z-index:8;width:min(440px,100vw);display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(35,25,18,.96),rgba(26,18,14,.98));box-shadow:-30px 0 60px -30px rgba(0,0,0,.8);
+  transform:translateX(104%);transition:transform .75s var(--ease)}
+.list-open #list{transform:none}
+#list header{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--pad) + 6px) 28px 18px}
+#list header .label{color:var(--cream-dim)}
+#list-close{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(251,244,232,.25);transition:box-shadow .4s var(--ease),transform .6s var(--ease)}
+#list-close:hover{box-shadow:inset 0 0 0 1px var(--cream);transform:rotate(90deg)}
+#list-close svg{width:14px;height:14px}
+#list ul{list-style:none;margin:0;padding:4px 16px 20px;overflow-y:auto;flex:1}
+#list li+li{margin-top:4px}
+.row{width:100%;display:flex;align-items:center;gap:18px;padding:12px;border-radius:14px;text-align:left;
+  transition:background .5s var(--ease)}
+.row img,.row .ph{flex:none;width:68px;height:85px;border-radius:8px;object-fit:cover;box-shadow:0 10px 18px -12px rgba(0,0,0,.9);transition:transform .7s var(--ease)}
+.row .ph{background:var(--note);transform:rotate(-3deg)}
+.row .txt{display:grid;gap:4px;min-width:0}
+.row .n{color:var(--amber);font-size:11px}
+.row b{font:400 34px/1 var(--serif);letter-spacing:-.02em}
+.row i{font:italic 400 16px/1.25 var(--serif);color:var(--cream-dim)}
+.row em{font:500 26px/1.1 var(--hand);font-style:normal;color:var(--cream)}
+.row:hover{background:rgba(251,244,232,.05)}
+.row:hover img{transform:translateY(-2px) rotate(-1.2deg)}
+.row[aria-current="true"]{background:rgba(242,194,126,.09);box-shadow:inset 2px 0 0 var(--amber)}
+#list footer{padding:18px 28px calc(24px + env(safe-area-inset-bottom));display:flex;gap:24px;border-top:1px solid rgba(251,244,232,.08)}
+#list footer a{color:var(--cream-dim);white-space:nowrap;transition:color .4s var(--ease)}
+#list footer a:hover{color:var(--cream)}
+
+
+/* 하는 법: 패널의 버튼 → 토막이 뒤로 돌아가고, 뒷면에 붙여 둔 설명서가 펼쳐진다 */
+.how{display:inline-flex;align-items:center;gap:10px;color:var(--cream-dim);text-shadow:var(--shadow);transition:color .4s var(--ease)}
+.how .q{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:400 17px/1 var(--serif);letter-spacing:0;text-transform:none;
+  box-shadow:inset 0 0 0 1px rgba(251,244,232,.35);transition:box-shadow .4s var(--ease),transform .7s var(--soft-spring)}
+.how:hover,.how:focus-visible{color:var(--cream)}
+.how:hover .q,.how:focus-visible .q{box-shadow:inset 0 0 0 1px var(--amber);transform:rotate(-12deg) scale(1.06)}
+#howto-scrim{position:fixed;inset:0;z-index:9;background:rgba(14,9,6,.55);opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.howto-open #howto-scrim{opacity:1;pointer-events:auto}
+#howto{position:fixed;z-index:10;left:50%;top:50%;width:min(1180px,calc(100vw - 48px));max-height:calc(100vh - 48px);display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#2a1e16,#1f1611);border-radius:22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(251,244,232,.07);
+  opacity:0;transform:translate(-50%,-46%) scale(.96) rotateX(8deg);transform-origin:50% 100%;pointer-events:none;
+  transition:opacity .5s var(--ease),transform .8s var(--ease);visibility:hidden}
+.howto-open #howto{opacity:1;transform:translate(-50%,-50%);pointer-events:auto;visibility:visible;transition-delay:.32s;transition-property:opacity,transform}
+#howto header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:28px 32px 6px}
+#howto header .label{color:var(--amber)}
+#howto h3{margin:6px 0 0;font:400 56px/.95 var(--serif);letter-spacing:-.03em}
+#howto header p{margin:8px 0 0;font:italic 400 22px/1.25 var(--serif);color:var(--cream-dim)}
+#howto-close{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(251,244,232,.25);transition:box-shadow .4s var(--ease),transform .6s var(--ease)}
+#howto-close:hover{box-shadow:inset 0 0 0 1px var(--cream);transform:rotate(90deg)}
+#howto-close svg{width:14px;height:14px}
+#h-steps{list-style:none;margin:0;padding:22px 32px 8px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;overflow-y:auto}
+#h-steps li{display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .8s var(--ease)}
+.howto-open #h-steps li{opacity:1;transform:none}
+.howto-open #h-steps li:nth-child(1){transition-delay:.42s}.howto-open #h-steps li:nth-child(2){transition-delay:.5s}
+.howto-open #h-steps li:nth-child(3){transition-delay:.58s}.howto-open #h-steps li:nth-child(4){transition-delay:.66s}.howto-open #h-steps li:nth-child(5){transition-delay:.74s}
+.shot{position:relative;aspect-ratio:600/738;border-radius:12px;overflow:hidden;background:#3a2a1f;box-shadow:0 18px 30px -18px rgba(0,0,0,.95)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .n{position:absolute;left:10px;top:10px;padding:3px 8px 4px;border-radius:999px;background:rgba(26,18,14,.72);color:var(--amber);font:500 11px/1 var(--mono);letter-spacing:.16em}
+/* 1단계 그림: 누르고 있는 손가락 자리가 천천히 숨 쉰다 */
+.shot .press{position:absolute;left:52%;top:56%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+  background:radial-gradient(circle,rgba(251,244,232,.85) 0 22%,rgba(251,244,232,.25) 24% 60%,rgba(251,244,232,0) 62%);animation:hold 2.4s var(--ease) infinite}
+@keyframes hold{0%,100%{transform:scale(.8);opacity:.6}45%{transform:scale(1.15);opacity:1}}
+#h-steps b{display:block;font:400 25px/1.05 var(--serif);letter-spacing:-.01em}
+#h-steps span.t{font:400 17px/1.4 var(--serif);color:var(--cream-dim)}
+#howto footer{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:18px 32px 26px;margin-top:10px;border-top:1px solid rgba(251,244,232,.08)}
+#h-ctrl{display:flex;gap:28px;margin:0;flex-wrap:wrap}
+#h-ctrl div{display:flex;gap:10px;align-items:baseline}
+#h-ctrl dt{color:var(--amber);font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase}
+#h-ctrl dd{margin:0;font:400 18px/1.3 var(--serif);color:var(--cream-dim)}
+#howto .play{font-size:30px}#howto .play .sun{width:50px;height:50px}
+/* 손가락으로만 쓰는 기기에서는 키보드 줄을 뺀다 */
+@media (hover:none) and (pointer:coarse){#h-ctrl div:nth-child(2){display:none}}
+/* 스크롤: 기본 막대 대신 얇은 선과 호박빛 손잡이. 위아래 끝은 글이 스르르 사라진다 */
+.fs{scrollbar-width:none;overscroll-behavior:contain}
+.fs::-webkit-scrollbar{display:none}
+.fs[data-more~="down"]{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+.fs[data-more~="up"]{-webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}
+.fs[data-more~="up"][data-more~="down"]{-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 56px),transparent)}
+.rail{position:absolute;right:12px;width:14px;z-index:2;opacity:0;pointer-events:none;transition:opacity .5s var(--ease);touch-action:none}
+.rail.on{opacity:1;pointer-events:auto}
+.rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:linear-gradient(transparent,rgba(251,244,232,.16) 12%,rgba(251,244,232,.16) 88%,transparent)}
+.rail i{position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:4px;background:var(--amber-deep);cursor:grab;
+  box-shadow:0 0 12px rgba(242,194,126,.35);transition:width .45s var(--soft-spring),margin .45s var(--soft-spring),background .4s var(--ease)}
+.rail:hover i,.rail.drag i{width:8px;margin-left:-4px;background:var(--amber)}
+.rail.drag i{cursor:grabbing}
+@media (max-width:860px){.rail{right:6px}}
+@media (min-width:861px) and (max-height:900px){.shot{max-height:max(180px,calc(100vh - 470px))}}
+
+/* 벽 물건에 손을 올리면 뜨는 손글씨 꼬리표 */
+#hint{position:fixed;left:0;top:0;z-index:6;pointer-events:none;padding:4px 12px 6px;background:var(--note);color:var(--ink);
+  font:500 24px/1 var(--hand);box-shadow:0 10px 18px -10px rgba(0,0,0,.6);opacity:0;white-space:nowrap}
+
+.fallback{display:none;position:fixed;inset:0;place-items:center;text-align:center;padding:30px}
+.no-gl .fallback{display:grid}
+.no-gl .ui,.no-gl #gl{display:none}
+
+@media (max-width:1100px){.progress .note{display:none}}
+@media (max-width:860px){
+  .now h2{font-size:58px}
+  .now p{font-size:20px}
+  .now .row{margin-top:20px}
+  .play{font-size:30px}.play .sun{width:50px;height:50px}
+  .progress{display:none}
+  #list footer{font-size:10px;letter-spacing:.16em;gap:18px}
+  #list{top:auto;left:0;width:100%;height:min(78vh,640px);border-radius:22px 22px 0 0;transform:translateY(104%)}
+  .ui::after{height:62%}
+  .how .q{width:24px;height:24px}
+  #howto{left:0;right:0;top:auto;bottom:0;width:100%;max-height:92vh;border-radius:22px 22px 0 0;transform:translateY(40px)}
+  .howto-open #howto{transform:none}
+  #howto header{padding:22px 20px 4px}
+  #howto h3{font-size:42px}
+  #howto header p{font-size:19px}
+  #h-steps{grid-template-columns:1fr;gap:14px;padding:16px 20px 6px}
+  #h-steps li{flex-direction:row;align-items:center;gap:16px}
+  .shot{flex:none;width:118px}
+  #h-steps b{font-size:22px}
+  #h-steps span.t{font-size:16px}
+  #howto footer{padding:12px 20px calc(14px + env(safe-area-inset-bottom));gap:12px}
+  #h-ctrl{gap:8px 22px}
+  #h-ctrl dd{font-size:17px}
+  #howto .play{font-size:26px}#howto .play .sun{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<h1 class="sr-only">Codesaur Games, a shelf of small browser games</h1>
+<p class="sr-only">Codesaur Games is a shelf of small games by one maker, free to play in your browser on a phone or computer with no installation. The first game is Woodcurl, where you hold to push a wood plane and try to make one long, unbroken shaving, with more games to come.</p>
+<div class="ui">
+  <button class="list-btn label" id="list-btn" aria-expanded="false" aria-controls="list"><span class="stack" aria-hidden="true"><i></i><i></i><i></i></span><span>All games</span><span class="n" id="list-count"></span></button>
+
+  <article class="now" id="card" aria-live="polite">
+    <div class="swap">
+      <div class="label no"><span id="c-no"></span><span class="test">Layout test</span></div>
+      <h2 id="c-title"></h2>
+      <p id="c-line"></p>
+      <p class="hand">Game yet to be decided.</p>
+      <div class="row">
+        <a class="play" id="c-play" href="#" target="_blank" rel="noopener"><span class="sun"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="word">Play</span></a>
+        <button class="how label" id="c-how" aria-haspopup="dialog" aria-controls="howto"><span class="q" aria-hidden="true">?</span><span>How to play</span></button>
+      </div>
+    </div>
+  </article>
+
+  <div class="progress label" aria-hidden="true"><span class="note">Free on phone or computer. No install.</span><span class="rail"></span><span id="count"></span></div>
+  <nav class="sr-only" aria-label="Blog and Instagram"><a href="#" data-link="blog">About the maker</a><a href="#" data-link="instagram">@codesaurgames</a></nav>
+</div>
+
+<div id="list-scrim"></div>
+<aside id="list" aria-label="All games">
+  <header><span class="label">All games</span><button id="list-close" aria-label="Close game list"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></header>
+  <ul id="list-rows"></ul>
+  <footer><a class="label" href="#" data-link="blog">About the maker</a><a class="label" href="#" data-link="instagram">@codesaurgames</a></footer>
+</aside>
+<div id="howto-scrim"></div>
+<section id="howto" role="dialog" aria-modal="true" aria-labelledby="h-title">
+  <header>
+    <div><span class="label">How to play</span><h3 id="h-title"></h3><p id="h-lead"></p></div>
+    <button id="howto-close" aria-label="Close how to play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </header>
+  <ol id="h-steps"></ol>
+  <footer>
+    <dl id="h-ctrl"></dl>
+    <a class="play" id="h-play" href="#" target="_blank" rel="noopener"><span class="sun"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="word">Play now</span></a>
+  </footer>
+</section>
+<div id="hint" aria-hidden="true"></div>
+<noscript><p class="noscript">Codesaur Games is a shelf of small games by one maker, free to play in your browser on a phone or computer with no installation. The first game is Woodcurl, where you hold to push a wood plane and try to make one long, unbroken shaving, with more games to come. <a href="https://insane-p.github.io/woodcurl-play/">Play Woodcurl</a></p></noscript>
+<div class="fallback"><p><a href="c1-studio/">Open the 2D game shelf</a></p></div>
+
+<script src="shared/games.js"></script>
+<script>
+  document.querySelectorAll("[data-link]").forEach((a) => { a.href = CODESAUR.links[a.dataset.link]; a.target = "_blank"; a.rel = "noopener"; });
+  // 승인된 문구로 한 줄 소개를 맞춘다
+  CODESAUR.games[0].line = "Push the plane. Keep one shaving curling.";
+  // 세 가지 나무를 이어 붙인 32초 영상(같은 장면이 짧게 되풀이되지 않게)
+  CODESAUR.games[0].clip = "woodcurl";
+</script>
+<script type="module" src="./bundle.js"></script>
+</body>
+</html>
